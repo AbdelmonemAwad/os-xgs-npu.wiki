@@ -8,7 +8,7 @@ It is a rack appliance: twelve front ports, a bay for an expansion module, and a
 coprocessor - a different family from the XGS 136's entirely, with a different design and a
 different protocol. I explored it the way I had explored the others: hardware first.
 
-![The XGS 3300 with its lid off, its parts numbered](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/inside-numbered.jpg)
+![The XGS 3300 with its lid off, its parts numbered](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/inside-numbered.jpg)
 
 *Opened and photographed for the repository on 2026-10-01, and again later in better light.*
 
@@ -19,7 +19,7 @@ One detail on the coprocessor's carrier board closes a circle. Its silkscreen re
 appliance this whole comparison had started beside. The name on the board is not the name in the
 sales catalogue, and anyone matching boards to models should know it.
 
-![The coprocessor's carrier, NCB-XG330D](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/ncb-xg330d.jpg)
+![The coprocessor's carrier, NCB-XG330D](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/ncb-xg330d.jpg)
 
 ## The headers, and the adapters
 
@@ -27,7 +27,7 @@ The board brings out far more than a console. Beside the carrier sit `JUART1`, `
 `JSPI1` and `JSPI2`, four selection jumpers, and one header labelled `PASS_CLEAR` - the maker's own
 service access, laid out in a row.
 
-![The service headers: UART, JTAG and SPI](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/service-headers.jpg)
+![The service headers: UART, JTAG and SPI](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/service-headers.jpg)
 
 So I took the obvious road first. I bought **UART, JTAG and SPI adapters**, mapped the headers, and came
 at the board from underneath: a console on the serial header, the processors through JTAG, the flash
@@ -40,7 +40,7 @@ It says nothing about what that chip is doing, what it expects, or what the soft
 for. Even reading one needs the right details: `JUART1`, for instance, turned out to be at **RS-232
 levels**, not logic levels, with a transceiver sitting right beside it.
 
-![JUART1 and its RS-232 transceiver](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/juart1-rs232.jpg)
+![JUART1 and its RS-232 transceiver](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/juart1-rs232.jpg)
 
 Coming at the hardware from the outside was the expensive way to learn it. What it taught became the
 first of [the project's rules](How-this-project-works): **read the vendor's own sources before probing

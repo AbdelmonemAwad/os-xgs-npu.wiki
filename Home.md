@@ -41,11 +41,18 @@ takes over.
 | 10 | [From ports to offload](10-From-ports-to-offload) | pf's connections and IPsec handed to the coprocessor |
 | 11 | [An appliance again](11-An-appliance-again) | The installer, Arabic, releases, and three appliances on one bench |
 
+## Using it
+
+| | |
+|---|---|
+| [Installing](Installing) | The image built, written and installed, the ports assigned at the first boot, the first login - step by step, with photographs |
+| [The pages](The-pages) | Every page the project adds to OPNsense, photographed on an appliance in English and in Arabic, and what each one is for |
+
 ## Also
 
 | | |
 |---|---|
-| [Photographs](Photographs) | Every published photograph of both appliances, each linked to its story |
+| [Photographs](Photographs) | Every published photograph of both appliances, each linked to its story; all of the repository's images are indexed in [docs/images](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/images/README.md) |
 | [Measurements](Measurements) | The figures that mark where the project is, each with a photograph of its run |
 | [Timeline](Timeline) | Close to two years, in one table |
 | [How this project works](How-this-project-works) | The rules the work paid for |

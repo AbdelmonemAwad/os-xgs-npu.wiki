@@ -22,7 +22,7 @@ the open files and the vendors' own sources, read until the hardware could be de
 Reading is not the same as believing what you read. The front panel of the XGS 3300 taught that
 best - later, in the repository's second week.
 
-![The front panel's micro-controller, a GIFAR bridge](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/front-panel-controller.jpg)
+![The front panel's micro-controller, a GIFAR bridge](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/front-panel-controller.jpg)
 
 The vendor's own script sets the panel's serial line to **2400 baud**, so 2400 is what was tried. At
 2400 the display filled with scattered *x-with-a-bar* glyphs - HD44780 character `0xF8`, which is

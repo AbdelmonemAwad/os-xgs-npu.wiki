@@ -34,7 +34,7 @@ On the XGS 136 they are five *facilities* in a table the coprocessor publishes i
 datapath among them called GIU. On the XGS 3300 there is no GIU: the datapath is the OCTEON TX's own
 SDP rings, with doorbells of their own. Two families, two protocols - one road.
 
-![The XGS 3300's coprocessor, a Marvell OCTEON TX CN8365](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/octeon-tx-cn8365.jpg)
+![The XGS 3300's coprocessor, a Marvell OCTEON TX CN8365](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/octeon-tx-cn8365.jpg)
 
 *The XGS 3300's coprocessor, a Marvell OCTEON TX CN8365 - the die cap confirming what the platform
 database had named.*

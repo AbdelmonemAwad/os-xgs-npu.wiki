@@ -15,8 +15,8 @@ WL-NWU330GCA**, USB 3.2 at 5 Gbps on a hybrid USB-C and USB-A cable, with one RJ
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-top.jpg" alt="The WAVLINK WL-NWU330GCA USB to 2.5G Ethernet adapter" width="100%"><br><sub>The adapter that kept the XGS 136 reachable</sub></td>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-label.jpg" alt="Its label: WL-NWU330GCA, Rev.a; the serial number hidden" width="100%"><br><sub>Its label: WL-NWU330GCA, Rev.a - the serial number hidden</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/usb-adapter-top.jpg" alt="The WAVLINK WL-NWU330GCA USB to 2.5G Ethernet adapter" width="100%"><br><sub>The adapter that kept the XGS 136 reachable</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/usb-adapter-label.jpg" alt="Its label: WL-NWU330GCA, Rev.a; the serial number hidden" width="100%"><br><sub>Its label: WL-NWU330GCA, Rev.a - the serial number hidden</sub></td>
 </tr>
 </table>
 
@@ -65,7 +65,7 @@ facilities, and the conversation of [chapter 7](7-The-host-and-the-coprocessor) 
 
 ## Fourteen ports, as the metal names them
 
-![The XGS 136's fourteen front ports, end to end](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/port-chain.svg)
+![The XGS 136's fourteen front ports, end to end](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/port-chain.svg)
 
 Three kinds of port sit behind the fourteen labels: labels 1 to 8 on the **88E6193X** switch, the two
 SFP cages F1 and F2 on the same switch, and labels 9 to 12 on the four lanes of an **AQR412C** PHY on the
@@ -82,8 +82,8 @@ it finished:
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/receive-poll-10ms-64.png" alt="Before: every ten milliseconds, 64 frames a pass" width="100%"><br><sub>Before: every ten milliseconds, 64 frames a pass</sub></td>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/receive-poll-1ms-1024.png" alt="After: every millisecond, 1,024 frames a pass" width="100%"><br><sub>After: every millisecond, 1,024 frames a pass (2026-10-17)</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/measurements/receive-poll-2026-10-17/10ms-64.png" alt="Before: every ten milliseconds, 64 frames a pass" width="100%"><br><sub>Before: every ten milliseconds, 64 frames a pass</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/measurements/receive-poll-2026-10-17/1ms-1024.png" alt="After: every millisecond, 1,024 frames a pass" width="100%"><br><sub>After: every millisecond, 1,024 frames a pass (2026-10-17)</sub></td>
 </tr>
 </table>
 

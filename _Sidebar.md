@@ -17,6 +17,11 @@
 10. [From ports to offload](10-From-ports-to-offload)
 11. [An appliance again](11-An-appliance-again)
 
+**Using it**
+
+- [Installing](Installing)
+- [The pages](The-pages)
+
 **Also**
 
 - [Photographs](Photographs)

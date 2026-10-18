@@ -5,7 +5,7 @@ Nothing about that was unusual. The XG 330 is one computer - an x86 board whose 
 network cards on its own bus - and FreeBSD has drivers for all of them. Install OPNsense, and every
 port is there.
 
-![The Sophos XG 330, running OPNsense](https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/xg330-front.jpg)
+![The Sophos XG 330, running OPNsense](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xg330/xg330-front.jpg)
 
 *The XG 330, its display showing the WAN's round trip. The room around it is blurred, and so is the
 address on its display.*
@@ -29,7 +29,7 @@ The host sees the coprocessor as a single PCI device and nothing more. Everythin
 ports - is on the far side of that device, and the only software that knows how to reach it is the
 vendor's, written for the vendor's own operating system and for Linux. FreeBSD has nothing.
 
-![What reaches the XGS 136's coprocessor from the host, and how](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/channels.svg)
+![What reaches the XGS 136's coprocessor from the host, and how](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/channels.svg)
 
 ## The question
 

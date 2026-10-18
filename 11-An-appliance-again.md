@@ -30,7 +30,7 @@ ports come up as interfaces after the panel's twelve. With three appliances ther
 hardware peer at both ends of every tunnel - so the next night everything was measured again, at
 eight MTUs from 576 to 9000, and every window was photographed as the run finished.
 
-![Three appliances on one bench, 2026-10-17](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/bench/three-appliances-2026-10-17.jpg)
+![Three appliances on one bench, 2026-10-17](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/bench/three-appliances-2026-10-17.jpg)
 
 *The XGS 136 at the top, the second XGS 3300 with its module in the middle, the first XGS 3300 at the
 bottom.*

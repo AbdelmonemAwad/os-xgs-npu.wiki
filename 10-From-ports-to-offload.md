@@ -21,7 +21,7 @@ to understand. The next stage was to hand both of them the firewall's own decisi
 The run that closed the IPv6 work, photographed as it finished - **9.24 Gbit/s** one way and **9.27**
 back, all eighteen directions in hardware:
 
-![IPv6 through the XGS 3300: 9.24 and 9.27 Gbit/s, eighteen directions in hardware](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/ipv6-2026-10-18.png)
+![IPv6 through the XGS 3300: 9.24 and 9.27 Gbit/s, eighteen directions in hardware](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/measurements/ipv6-and-queues-2026-10-18/xgs3300-ipv6.png)
 
 ## On the XGS 136
 

@@ -3,7 +3,7 @@
 On the XGS 3300 the control plane came up early: the handshake completed, the network agent answered,
 RPC worked. Frames went **out** of the front ports. Nothing came **back in**.
 
-![The XGS 3300, with the lid off](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/xgs3300-inside.jpg)
+![The XGS 3300, with the lid off](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/xgs3300-inside.jpg)
 
 *Inside: two heatsinks, the SFP cages down the right edge, the relay bank beside them, and a single blue
 light - the only one this board shows without software.*

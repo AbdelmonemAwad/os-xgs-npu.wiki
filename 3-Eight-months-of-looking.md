@@ -29,7 +29,7 @@ Not every machine I bought for research earned its place. Some gave nothing eith
 no useful dead end - and they are not in this story, because they would cost the reader the same time
 they cost me.
 
-![The XGS 136, part by part](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/board-map.svg)
+![The XGS 136, part by part](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/board-map.svg)
 
 *The kind of map the survey was building towards: every part of the XGS 136 placed and named, and
 which computer each one belongs to. This drawing is a later one, made for the repository.*

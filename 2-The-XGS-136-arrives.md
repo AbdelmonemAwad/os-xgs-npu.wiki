@@ -8,7 +8,7 @@ That is not a sensible thing to do with a working, licensed firewall. But I want
 inside before I knew anything else about it, and a board tells you a great deal before any software
 does: which chips are there, which of them talk to which, and where the two computers meet.
 
-![The XGS 136 from above](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/top.jpg)
+![The XGS 136 from above](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/top.jpg)
 
 *The XGS 136 with its case off. This photograph is a later one, taken on 2026-10-11 when the board
 was documented for the repository - but the board is the one I opened on the first day.*
@@ -22,8 +22,8 @@ belongs to the second one. Putting a name to every part took far longer than loo
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/cn9130.jpg" alt="The coprocessor, a Marvell CN9130, with its memory" width="100%"><br><sub>The coprocessor: a Marvell CN9130, with a second CP beside it that makes it a CN9131</sub></td>
-<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/88e6193x.jpg" alt="The 88E6193X switch" width="100%"><br><sub>The 88E6193X switch, behind eight of the copper ports and both SFP cages</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/cn9130.jpg" alt="The coprocessor, a Marvell CN9130, with its memory" width="100%"><br><sub>The coprocessor: a Marvell CN9130, with a second CP beside it that makes it a CN9131</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs136/88e6193x.jpg" alt="The 88E6193X switch" width="100%"><br><sub>The 88E6193X switch, behind eight of the copper ports and both SFP cages</sub></td>
 </tr>
 </table>
 

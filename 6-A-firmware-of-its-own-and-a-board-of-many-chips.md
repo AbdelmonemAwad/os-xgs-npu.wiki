@@ -18,7 +18,7 @@ nothing outside the vendor's software describes:
 | **nine fail-to-wire relays** | the bypass pairs that let traffic through when the firewall is down |
 | the **front panel's micro-controller**, a GIFAR bridge | the LCD and its keys, behind a serial protocol of its own |
 
-![The XGS 3300, part by part](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/board-map.svg)
+![The XGS 3300, part by part](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/board-map.svg)
 
 A firmware of my own would have had to bring up every one of them, exactly right, with nothing to say
 how.
@@ -29,15 +29,15 @@ Each of these parts had a story of its own later, once the road of the next chap
 
 <table>
 <tr>
-<td width="34%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/lattice-cpld.jpg" alt="The Lattice CPLD" width="100%"></td>
+<td width="34%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/lattice-cpld.jpg" alt="The Lattice CPLD" width="100%"></td>
 <td width="66%" valign="top"><b>One bit, a dark cage.</b> Two of the SFP cages stayed dark, and each was held by a single bit in the CPLD, reached over the coprocessor's own SPI bus. Clearing that bit lit a cage that had been dark since the appliance was built.</td>
 </tr>
 <tr>
-<td width="34%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/fail-to-wire-relays.jpg" alt="The nine fail-to-wire relays" width="100%"></td>
+<td width="34%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/fail-to-wire-relays.jpg" alt="The nine fail-to-wire relays" width="100%"></td>
 <td width="66%" valign="top"><b>Read, and left alone.</b> Nine relays, one per differential pair, two pairs per port: the hardware behind three CPLD registers. The project reads them, and has decided not to write them.</td>
 </tr>
 <tr>
-<td width="34%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs3300/marvell-88x5113.jpg" alt="The 88X5113 PHY" width="100%"></td>
+<td width="34%" valign="top"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xgs3300/marvell-88x5113.jpg" alt="The 88X5113 PHY" width="100%"></td>
 <td width="66%" valign="top"><b>A claim withdrawn.</b> The 10G PHY behind the two direct cages. A claim about it was published once and withdrawn: a register was taken for an indicator it never was. The part itself was never in doubt, and now it is on a photograph.</td>
 </tr>
 </table>
