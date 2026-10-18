@@ -37,7 +37,10 @@ completely unreachable. It looks exactly like a reboot that hung. With nothing t
 adapters apart but the port each sat in, the answer was one adapter.
 
 A thing that looks small leads to bigger ones. This one was the door every later chapter walked
-through.
+through. Other adapters that should serve the same way - each one's chip named by its maker and
+listed by a FreeBSD driver - are on
+[the XGS 136's hardware page](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/hardware/xgs136.md#other-adapters-whose-chip-freebsd-names),
+with a warning about a product name that kept its name and changed its chip.
 
 ## A coprocessor that never started
 
