@@ -3,6 +3,42 @@
 The **XGS 136** - assembly AMDA0201, a Marvell **CN9131** coprocessor of the ARMADA family behind PCIe
 id `11ab:7080` - was the first of the two to carry traffic. Before it could, it had to be woken.
 
+## A small thing, and the bigger things it led to
+
+Before any of the fourteen ports worked, the XGS 136 still needed a way in. OPNsense ran on it with
+its network on **USB Ethernet adapters** - the one door to the host that does not depend on the
+coprocessor at all, and so the one that stayed open while the coprocessor's driver was being written,
+loaded, broken and loaded again.
+
+Not every adapter was up to it. I tried several before settling on this one: a **WAVLINK
+WL-NWU330GCA**, USB 3.2 at 5 Gbps on a hybrid USB-C and USB-A cable, with one RJ45 port at 2.5 Gbit/s.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-top.jpg" alt="The WAVLINK WL-NWU330GCA USB to 2.5G Ethernet adapter" width="100%"><br><sub>The adapter that kept the XGS 136 reachable</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-label.jpg" alt="Its label: WL-NWU330GCA, Rev.a; the serial number hidden" width="100%"><br><sub>Its label: WL-NWU330GCA, Rev.a - the serial number hidden</sub></td>
+</tr>
+</table>
+
+| | |
+|---|---|
+| maker | WAVLINK - [the product page](https://www.wavlink.com/en_us/product/WL-NWU330GCA.html) |
+| model | WL-NWU330GCA, Rev.a |
+| host side | USB 3.2 at 5 Gbps, on a hybrid cable: USB-C, with a USB-A adapter tethered to it |
+| network side | one RJ45 port, 10/100/1000 Mbit/s and 2.5 Gbit/s; green light at 2.5G, amber below it |
+| chip | a Realtek RTL8156, by the retailers' listings - the maker's page does not name it |
+| under FreeBSD | a Realtek RTL8156 is driven by `ure(4)` and appears as a `ue` interface, with nothing to install |
+| shell | aluminium, with vents for the heat |
+
+One lesson came from having two. With two identical adapters on the 136 - the same model and, from
+the factory, the same USB serial number - LAN and WAN **traded names across a warm reboot**: the box
+served its LAN address on the WAN cable and asked for an address on the LAN one, perfectly healthy and
+completely unreachable. It looks exactly like a reboot that hung. With nothing to tell two identical
+adapters apart but the port each sat in, the answer was one adapter.
+
+A thing that looks small leads to bigger ones. This one was the door every later chapter walked
+through.
+
 ## A coprocessor that never started
 
 Under OPNsense the coprocessor did not just lack a driver. **It never started.** It comes out of

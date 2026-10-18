@@ -19,6 +19,15 @@ where each part is discussed in full: [docs/hardware/xgs3300.md](https://github.
 [its story](1-Two-computers-in-one-box). The room around it is blurred, and so is the address on its
 display.*
 
+## The tools
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-top.jpg"><img src="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-top.jpg" alt="The USB adapter that kept the XGS 136 reachable: a WAVLINK WL-NWU330GCA" width="100%"></a><br><sub>The USB adapter that kept the XGS 136 reachable: a WAVLINK WL-NWU330GCA - <a href="8-Fourteen-ports-on-the-XGS-136#a-small-thing-and-the-bigger-things-it-led-to">its story</a></sub></td>
+<td width="50%" valign="top"><a href="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-label.jpg"><img src="https://raw.githubusercontent.com/wiki/AbdelmonemAwad/os-xgs-npu/images/wavlink-adapter-label.jpg" alt="Its label - the model kept, the serial number hidden" width="100%"></a><br><sub>Its label - the model kept, the serial number hidden</sub></td>
+</tr>
+</table>
+
 ## The bench
 
 ![Three appliances on one bench, 2026-10-17: the XGS 136 at the top, the second XGS 3300 with its 4x10G module in the middle, the first XGS 3300 at the bottom](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/bench/three-appliances-2026-10-17.jpg)
