@@ -96,7 +96,7 @@ display.*
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/ddr4-jp12.jpg"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/ddr4-jp12.jpg" alt="DDR4 and JP12" width="100%"></a><br><sub>DDR4 and JP12</sub></td>
-<td width="50%" valign="top"><a href="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/cn8-jp11.jpg"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/cn8-jp11.jpg" alt="CN8, JP11 and a flash" width="100%"></a><br><sub>CN8, JP11 and a flash</sub></td>
+<td width="50%" valign="top"><a href="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/cn8-jp11.jpg"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/cn8-jp11.jpg" alt="An empty Mini PCIe socket, JP11 and a SPI flash; CN8, the bay connector, along the bottom" width="100%"></a><br><sub>An empty Mini PCIe socket, JP11 and a SPI flash; CN8, the bay connector, along the bottom</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/j1-leds.jpg"><img src="https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/xgs136/j1-leds.jpg" alt="J1, J2 and the LEDs" width="100%"></a><br><sub>J1, J2 and the LEDs</sub></td>
