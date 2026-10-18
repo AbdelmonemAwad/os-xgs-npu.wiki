@@ -1,0 +1,1 @@
+Copyright &copy; 2026 Abdelmonem Awad &middot; [os-xgs-npu](https://github.com/AbdelmonemAwad/os-xgs-npu), BSD-2-Clause &middot; OPNsense&reg; is a registered trademark of Deciso B.V.; Sophos&reg; and XGS are trademarks of Sophos Ltd. This project is independent of both.
