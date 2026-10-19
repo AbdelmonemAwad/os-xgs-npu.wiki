@@ -15,6 +15,10 @@ Every photograph here is the repository's own, taken from it: the wiki keeps no 
 All of them, with the measurements' photographs and the web interface's, are indexed by kind in
 [docs/images](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/images/README.md).
 
+**Licence.** The photographs are &copy; 2026 Abdelmonem Awad, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use them freely, naming the author and
+linking here. Each carries that notice in a strip added below it, never over the picture.
+
 ## The XG 330 - where the comparison began
 
 ![The Sophos XG 330 running OPNsense, from the front](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/hardware/xg330/xg330-front.jpg)
