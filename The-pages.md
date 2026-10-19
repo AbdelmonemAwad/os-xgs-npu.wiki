@@ -84,7 +84,13 @@ setting, as here; **advanced mode** shows the rest. Since 2026-10-19 **Accelerat
 open connections when listed**: block lists whose additions cut the connections already open
 ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/lists-cut-2026-10-19.md)), and **Cut connections by TLS fingerprint**:
 JA4 fingerprints whose connections are cut, read from the Intrusion Detection's log
-([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/ja4-cut-2026-10-19.md)) - both below, further down the same page.
+([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/ja4-cut-2026-10-19.md)) - both below, further down the same page. And on
+the XGS 3300, **Count hardware traffic in pf** and **Count hardware traffic on the interfaces**, on by
+default: what the coprocessor forwards, which pf and the interfaces never see, added to pf's states and
+rules and to the interfaces' counters, so the Sessions page and the traffic graphs show it
+([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/hw-counters-2026-10-19.md)).
+
+![XGS: Settings on an XGS 3300: the flow maker, and the two settings that count hardware traffic in pf and on the interfaces](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02c-xgs-settings-counts.png)
 
 ![XGS: Settings on an XGS 3300, further down: Never offloaded, Cut open connections when listed, Cut connections by TLS fingerprint](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02b-xgs-settings-cuts.png)
 
@@ -93,6 +99,8 @@ JA4 fingerprints whose connections are cut, read from the Intrusion Detection's 
 ![XGS: Settings on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02-xgs-settings.png)
 
 ![XGS: Settings on an XGS 3300, further down, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02b-xgs-settings-cuts.png)
+
+![XGS: Settings on an XGS 3300, the counting settings, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02c-xgs-settings-counts.png)
 
 </details>
 
