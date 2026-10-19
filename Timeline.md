@@ -41,6 +41,8 @@ commit, page or release.
 | 2026-10-16 | the front ports assign themselves at the first boot; an image from xgs-image-builder installed on an XGS 3300; a second XGS 3300 on the bench, with a 4x10G module | [#411](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/411) |
 | 2026-10-17 | three appliances on one bench, clear text and IPsec measured; the XGS 136's receive at 773 in and 934 out; one menu section, every string in Arabic | [#419](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/419), [#416](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/416), [#428](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/428) |
 | 2026-10-18 | IPv6 flows at 9.24 and 9.27 Gbit/s on the XGS 3300; both tables the size the board states; four transmit queues on the XGS 136; **the first release, 0.1.0-alpha.1** | [release](https://github.com/AbdelmonemAwad/os-xgs-npu/releases/tag/v0.1.0-alpha.1) |
+| 2026-10-18 | **0.1.0-alpha.1.1** the same day: the problem reporter tells crashes apart, the chipset's record of why the host last reset kept at every boot, a progress bar on the Updates page | [release](https://github.com/AbdelmonemAwad/os-xgs-npu/releases/tag/v0.1.0-alpha.1.1) |
+| 2026-10-19 | open connections cut by a block list and by a TLS fingerprint; the XGS 3300's coprocessor counts what it forwards, and pf and the interfaces count it too; unusual traffic reported; the coprocessor's DoS commands probed - it drops no address | [#508](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/508), [#511](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/511), [#516](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/516), [#518](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/518), [#519](https://github.com/AbdelmonemAwad/os-xgs-npu/pull/519) |
 
 ---
 
