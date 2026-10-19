@@ -42,7 +42,7 @@ It also says plainly what the XGS 136 still lacks: receive driven by the coproce
 instead of a poll, posted flow writes, connections handed back and revived, tunnel connections in the
 flow table, and IPsec over IPv6.
 
-![The two appliances, side by side](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/readme/status-light.svg)
+![The two appliances, side by side](https://npuforge.org/readme/status-light.svg)
 
 Every figure behind these rows is on [Measurements](Measurements), with the photograph of its run.
 
