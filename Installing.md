@@ -16,7 +16,7 @@ to read, build and change the drivers take the files. Both end in the same place
 
 ![The image builder's page](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/20-builder-page.png)
 
-Open **[the build page](https://abdelmonemawad.github.io/xgs-image-builder/)**. It builds an image
+Open **[the build page](https://build.npuforge.org/)**. It builds an image
 from the official OPNsense image - fetched from OPNsense's own mirror and its checksum verified -
 with this project's newest release, its plugins, the Arabic translation and the right-to-left layout
 already inside. Nothing is installed on your computer, and no part of OPNsense lives in the builder's
