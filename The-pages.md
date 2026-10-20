@@ -29,6 +29,7 @@ photographed. All of them, with every other image in the repository, are listed 
 | 7 | [XGS: Updates](#xgs-updates) | XGS | the project's releases, installed from the page |
 | 8 | [XGS: Problem Reports](#xgs-problem-reports) | XGS | what goes wrong, cleaned and filed as an issue |
 | 9 | [XGS: Log File](#xgs-log-file) | XGS | the project's own log |
+| 9b | [XGS: About](#xgs-about) | XGS | the project, its author, its links and addresses, the disclaimer |
 | 10 | [Reporting: Network Report](#reporting-network-report) | os-netreport | a report of the network by mail, on a schedule |
 | 11 | [System: Fan Control](#system-fan-control) | os-fanctl | temperatures and fans |
 | 12 | [System: Front Panel](#system-front-panel) | os-frontpanel | the LCD and the keys beside it |
@@ -204,6 +205,14 @@ GitHub for the newest release, **What changed** lists the releases since the one
 updated by hand from `main` for the work of 2026-10-18, so the page says so: a commit, not a release,
 newer than the newest release - the next release will be offered to it.
 
+**Plugins** is the appliance plugins' own updates - Arabic, right-to-left, fan control, the front
+panel, link health and the network report, those installed: what each has installed, its latest
+release, and an **Update** for each, which runs the plugin's own updater. Nothing is installed on its
+own: until 2026-10-20 each plugin took its new releases by itself once a day; since then a release is
+installed from here, by hand.
+
+![XGS: Updates on the XGS 136, its Plugins tab: five plugins, each on its latest release](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/07b-xgs-updates-plugins.png)
+
 <details><summary>The same page in Arabic</summary>
 
 ![XGS: Updates on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/07-xgs-updates.png)
@@ -237,6 +246,26 @@ and the plugins.
 <details><summary>The same page in Arabic</summary>
 
 ![XGS: Log File on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/09-xgs-log-file.png)
+
+</details>
+
+
+## XGS: About
+
+![XGS: About on the XGS 136: the project, its status and the release installed](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/09b-xgs-about.png)
+
+The project in tabs: **Project** - what it is, its status and the release installed here;
+**Developer**; **Links** - the site, the source, the releases, the documentation, the installation
+image, the issues and the plugins' repositories; **Contact** - contact@npuforge.org, XGS: Problem
+Reports for something wrong on the appliance, security@npuforge.org or a private GitHub report for a
+vulnerability; **Disclaimer** - no warranty, what the measurements say and do not, the trademarks and
+that no Sophos software is distributed; **Licences**.
+
+<details><summary>Contact and Disclaimer</summary>
+
+![XGS: About, its Contact tab](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/09c-xgs-about-contact.png)
+
+![XGS: About, its Disclaimer tab](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/09d-xgs-about-disclaimer.png)
 
 </details>
 
