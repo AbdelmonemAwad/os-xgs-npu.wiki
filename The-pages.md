@@ -115,6 +115,11 @@ address, speed, media, MTU, the bridge it is a member of and its device name. Th
 ports with a link and the ones assigned, name the expansion module in its bay, and say whether the
 switch chip is in its jumbo-frame mode.
 
+On an appliance with Power over Ethernet - labels 11 and 12 of the XGS 136 - a table under the ports
+shows each PoE port as its controller reads it when the page opens, with **Switch off**, **Switch
+on** and **Power cycle**. A port switched off stays off after a reboot; switching needs the XGS:
+Settings privilege ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/poe-136-2026-10-20.md)).
+
 <details><summary>The same page in Arabic</summary>
 
 ![XGS: Ports on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/03-xgs-ports.png)
