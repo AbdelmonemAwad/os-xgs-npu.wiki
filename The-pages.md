@@ -7,6 +7,12 @@ XGS 3300, with its 4x10G expansion module, running this project's `main` - full 
 theme, in English and in Arabic. The English photographs come first; each page's Arabic one is under
 it. Nothing was staged: the figures are that appliance's at that moment.
 
+The pages added on 2026-10-25 - the Coprocessor tab and the fast-path counters of XGS: Overview, XGS:
+Coprocessor Console, and five new plugins - were photographed that day the same way on the first XGS
+3300 (SFOS 23's coprocessor software), in English, and so were the four older plugins' pages and the
+Plugins tab again, now that the family's pages are in the XGS section. Their Arabic photographs are
+still the ones of 2026-10-19, taken when those pages were in OPNsense's own sections.
+
 Before each photograph, and only in it, a few values were masked: hardware addresses (MACs, and the
 IPv6 addresses built from them), public addresses, the module serial numbers, the owner's domain, and
 a server's name in two port descriptions, which reads "server". Private lab addresses were left as
@@ -21,7 +27,7 @@ photographed. All of them, with every other image in the repository, are listed 
 |---|---|---|---|
 | 0 | [Lobby: Dashboard](#lobby-dashboard) | OPNsense's own | the first page after logging in, with the appliance on it |
 | 1 | [XGS: Overview](#xgs-overview) | XGS | the coprocessor, the front panel and the board's tables at a glance |
-| 2 | [XGS: Settings](#xgs-settings) | XGS | every setting of the project, in one page |
+| 2 | [XGS: Settings](#xgs-settings) | XGS | every setting of the project, in four tabs |
 | 3 | [XGS: Ports](#xgs-ports) | XGS | every front port: what it is assigned as, its link, its MTU |
 | 4 | [XGS: Transceivers](#xgs-transceivers) | XGS | the modules in the cages and what they report |
 | 5 | [XGS: IPsec](#xgs-ipsec) | XGS | the associations in the coprocessor's crypto engine |
@@ -29,11 +35,17 @@ photographed. All of them, with every other image in the repository, are listed 
 | 7 | [XGS: Updates](#xgs-updates) | XGS | the project's releases, installed from the page |
 | 8 | [XGS: Problem Reports](#xgs-problem-reports) | XGS | what goes wrong, cleaned and filed as an issue |
 | 9 | [XGS: Log File](#xgs-log-file) | XGS | the project's own log |
+| 9a | [XGS: Coprocessor Console](#xgs-coprocessor-console) | XGS | what the coprocessor wrote on its console, kept from every boot |
 | 9b | [XGS: About](#xgs-about) | XGS | the project, its author, its links and addresses, the disclaimer |
-| 10 | [Reporting: Network Report](#reporting-network-report) | os-netreport | a report of the network by mail, on a schedule |
-| 11 | [System: Fan Control](#system-fan-control) | os-fanctl | temperatures and fans |
-| 12 | [System: Front Panel](#system-front-panel) | os-frontpanel | the LCD and the keys beside it |
-| 13 | [Interfaces: Link Health](#interfaces-link-health) | os-linkhealth | a verdict on every port from its error counters |
+| 10 | [XGS: Network Report](#xgs-network-report) | os-netreport | a report of the network by mail, on a schedule |
+| 11 | [XGS: Fan Control](#xgs-fan-control) | os-fanctl | temperatures and fans |
+| 12 | [XGS: Front Panel](#xgs-front-panel) | os-frontpanel | the LCD and the keys beside it |
+| 13 | [XGS: Link Health](#xgs-link-health) | os-linkhealth | a verdict on every port from its error counters |
+| 14 | [XGS: Hardware Watchdog](#xgs-hardware-watchdog) | os-watchdog | the host's hardware watchdog, and why it last reset |
+| 15 | [XGS: Kernel Follower](#xgs-kernel-follower) | os-kernelfollow | kernel modules rebuilt for the kernel the next boot takes |
+| 16 | [XGS: Block Lists](#xgs-block-lists) | os-blocklists | address, DNS, country and JA4 block lists |
+| 17 | [XGS: Port Guard](#xgs-port-guard) | os-portguard | devices blocked by their MAC address |
+| 18 | [XGS: Fallback Crypto](#xgs-fallback-crypto) | os-fallbackcrypto | which crypto driver encrypts IPsec on the host |
 | 20 | [The image builder](#the-image-builder) | its own site | where an install starts |
 
 ## Lobby: Dashboard
@@ -58,13 +70,67 @@ from its widget list.
 
 The first page of the **XGS** section. At the top, the front panel drawn in the chassis's order - the
 two cages, Port1 to Port8, two more cages, the expansion module's A4 to A1 - each with its link as a
-light. Then a card each for the coprocessor and its link, hardware offloading, the IPsec engine, the
+light, and its name, assignment, medium and MAC address when the pointer rests on it. Then a card each for the coprocessor and its link, hardware offloading, the IPsec engine, the
 front ports, the switch chip, and the cause of the last restart as the chipset recorded it. Under them
-**Coprocessor link**, **This board's limits** - the connections and next hops the board holds, with a
+**Coprocessor link** - with, since 2026-10-20, the coprocessor's own Linux: how long it has been up,
+its load on its cores and its memory, read every five minutes by `scripts/xgs/health.py` (on the
+second XGS 3300 that day: twenty cores at a load of 19, which its fast path keeps busy, and 163 of
+3,165 MB available; on the XGS 136 four cores at 3.2 and 1,544 MB available) - **This board's limits** - the connections and next hops the board holds, with a
 bar of how much of each is in use - and the control facility. **Datapath counters** and **Technical
 details** are its other tabs. Photographed again on 2026-10-19 while two streams crossed the appliance
 in hardware and a third went through the IPsec tunnel to the XGS 136: four connections in hardware,
 two associations in the engine.
+
+Since 2026-10-25 a **Coprocessor** tab describes the coprocessor itself, read on it by
+`scripts/xgs/coprocessor.py` when the tab's **Read now** is pressed and kept until the next read. At
+its top, as on the Status tab, a card each for its SFOS build, its chip, the copy of its system it runs
+with what the other holds, its eMMC, its persistent partition and its boot firmware; under them:
+
+- **its software**: the SFOS build its system carries (`/etc/sfversion`: 21.0.0.169 on the XGS 136,
+  22.0.2.546 on the second XGS 3300, 23.0.0.329 on the first), beside the generation the driver
+  found from the command numbering; its Linux and its system; and its boot firmware - U-Boot, the
+  ARM Trusted Firmware, the DDR PHY's - from its console at its last boot, which the XGS 3300's
+  starts with the host before the console is kept, so there the ARM Trusted Firmware is read from
+  its flash and U-Boot is not read;
+- **its chips**: this host's processor, the coprocessor with its cores and memory, and on the models
+  run here the switch, the PHYs and the CPLD, each with where its name comes from;
+- **its flash** - the boot firmware and the U-Boot environment - and **its eMMC**: the device, its
+  maker, and each partition with what it is. Four on both families: a Linux of the board maker with
+  no SFOS build, two copies of the system - the one running, read-only, and the other, the one an
+  update writes, which holds the build before it (the first XGS 3300 runs 23.0.0.329 from copy A
+  while copy B still holds 22.0.2.546) - and a small persistent partition, read-write.
+  **Look inside the closed partitions** opens each partition nothing has mounted, read-only and for
+  a moment, for its build and what its `/boot` holds.
+
+Nothing on the tab changes the coprocessor, and it says why: which copy it starts is set in its
+U-Boot environment, which nothing in this project writes; restarting it on its own stops an XGS
+3300's host ([768](https://github.com/AbdelmonemAwad/os-xgs-npu/issues/768)); and a write to its
+flash or eMMC can leave it unable to start.
+
+Also since 2026-10-25: two more cards on that tab, the coprocessor's own **Watchdog** (sbsa-gwdt on
+both families, and how often it is fed) and its **Memory errors** - the corrected and uncorrected
+counts of its EDAC controllers, nineteen on the XGS 3300 and none on the XGS 136 (discovery 24); the
+**Datapath counters** tab has the coprocessor's **Fast-path counters** under the driver's, named for its
+software, read when the tab opens, with a **Clear** behind the settings privilege that zeroes them
+(discovery 13); and on an ARMADA board **Technical details** says whether the coprocessor's PCIe
+relaxed ordering and no-snoop are off, as the driver leaves them (#748).
+
+![XGS: Overview's Coprocessor tab on the first XGS 3300: eight cards - the vendor's build 23.0.0.329, the CN8365 with 20 cores, copy A running with copy B holding 22.0.2.546, the Kingston eMMC, the persistent partition, the boot firmware, the watchdog fed every 5 s, no memory errors - then the software and the chips](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/01b-xgs-overview-coprocessor.png)
+
+![XGS: Overview's Datapath counters tab on the first XGS 3300: the driver's counters, then the coprocessor's fast-path counters named for SFOS 23's software, with Read now and Clear](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/01c-xgs-overview-fast-path.png)
+
+Since 2026-10-23 the page asks one question above the panel, once, until it is answered: nothing
+leaves the appliance unless its owner chooses, so its problem reports wait for their Send and it is
+not counted - **Send reports and count this appliance** or **Keep everything here**, with the
+model's tested status beside it ([the problem reports](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/problem-reports.md#the-owner-decides)).
+
+![XGS: Overview on the second XGS 3300 as a new install shows it: the question above the panel - nothing leaves this appliance unless you choose, the XGS 3300 a model the project is built and measured on, "Help it get better", and the two answers](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/01-xgs-overview-question.png)
+
+<details><summary>The question in Arabic</summary>
+
+![XGS: Overview on the second XGS 3300 in Arabic, the question above the panel, right to left](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/01-xgs-overview-question.png)
+
+</details>
 
 <details><summary>The same page in Arabic</summary>
 
@@ -74,36 +140,51 @@ two associations in the engine.
 
 ## XGS: Settings
 
-![XGS: Settings on an XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02-xgs-settings.png)
+![XGS: Settings on an XGS 3300, in English: the Acceleration tab](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02-xgs-settings.png)
 
-Every setting the project has, and only those this appliance has. **Status** reads back what the
-coprocessor is doing now, which can differ from the page until the next boot. **Acceleration** is
-hardware offloading, the flow maker that hands settled connections to the coprocessor on its own, and
-**Never offloaded** - addresses, networks and ports whose connections always stay with the firewall.
-**IPsec** puts the associations in the coprocessor's engine. **Full help** shows the text under each
-setting, as here; **advanced mode** shows the rest. Since 2026-10-19 **Acceleration** also has **Cut
-open connections when listed**: block lists whose additions cut the connections already open
-([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/lists-cut-2026-10-19.md)), and **Cut connections by TLS fingerprint**:
-JA4 fingerprints whose connections are cut, read from the Intrusion Detection's log
-([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/ja4-cut-2026-10-19.md)) - both below, further down the same page. And on
-the XGS 3300, **Count hardware traffic in pf** and **Count hardware traffic on the interfaces**, on by
-default: what the coprocessor forwards, which pf and the interfaces never see, added to pf's states and
-rules and to the interfaces' counters, so the Sessions page and the traffic graphs show it
-([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/hw-counters-2026-10-19.md)). Below the two cuts, **Watch for unusual
-traffic** reports a scan, a sweep, or a host far beyond its own normal in the XGS log, and blocks
-nothing ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/anomaly-2026-10-19.md)).
+Every setting the project has, and only those this appliance has, in four tabs since 2026-10-23 -
+**Acceleration**, **Security**, **IPsec** and **Hardware** - as the page had grown long; **Apply** on
+any of them saves them all, and a setting refused opens its tab. On **Acceleration**, **Status**
+reads back what the coprocessor is doing now, which can differ from the page until the next boot;
+then hardware offloading, the flow maker that hands settled connections to the coprocessor on its
+own, and **Never offloaded** - addresses, networks and ports whose connections always stay with the
+firewall. **IPsec** puts the associations in the coprocessor's engine. **Hardware** has the flow
+table, the switch chip, the watchdog, what is done when the fast path stops, and assigning the ports
+again; on the XGS 136, the receive path too. **Full help** shows the text under each setting, as on
+the Security tab below; **advanced mode** shows the rest. Since 2026-10-23 **Cut in hardware**, on
+by default, has both cuts on the **Security** tab drop a connection on the coprocessor itself first
+and keep it there while its sender goes on ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/verdict-2026-10-23.md)).
+**Inspect, then hardware**, off by default, has OPNsense's Intrusion Detection in IPS mode inspect
+each new connection in hardware until it has let its first megabyte through, and the coprocessor
+carry the rest; it needs one reboot
+([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/inspect-2026-10-23.md#the-setting-and-the-intrusion-detection-service)).
+Since 2026-10-19 that tab has **Cut open connections when listed**: block lists whose additions cut
+the connections already open ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/lists-cut-2026-10-19.md)), and **Cut
+connections by TLS fingerprint**: JA4 fingerprints whose connections are cut, read from the
+Intrusion Detection's log ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/ja4-cut-2026-10-19.md)). And on both
+appliances, **Count hardware traffic in pf** and **Count hardware traffic on the interfaces**, on
+**Acceleration** and on by default: what the coprocessor forwards, which pf and the interfaces never
+see, added to pf's states and rules and to the interfaces' counters, so the Sessions page and the
+traffic graphs show it ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/hw-counters-2026-10-19.md); on the XGS 136,
+[measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/xgs136-counts-2026-10-19.md#the-reader-measured)). Since 2026-10-25 the same tab
+has **Copies for packet capture**, off by default: the coprocessor sends a copy of every frame it
+forwards, shown to the packet capture on the port it crossed, so a connection in hardware can be
+watched with tcpdump or Interfaces: Diagnostics: Packet Capture
+([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/mirror-2026-10-25.md)). Below the two cuts,
+**Watch for unusual traffic** reports a scan, a sweep, or a host far beyond its own normal in the
+XGS log, and blocks nothing ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/anomaly-2026-10-19.md)).
 
-![XGS: Settings on an XGS 3300: the flow maker, and the two settings that count hardware traffic in pf and on the interfaces](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02c-xgs-settings-counts.png)
+![XGS: Settings on the XGS 136, the Security tab with full help: Cut in hardware, Inspect, then hardware, Watch for unusual traffic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02b-xgs-settings-security.png)
 
-![XGS: Settings on an XGS 3300, further down: Never offloaded, Cut open connections when listed, Cut connections by TLS fingerprint](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02b-xgs-settings-cuts.png)
+![XGS: Settings on an XGS 3300, the Hardware tab: the flow table, the switch chip, the fast path, the ports](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/02c-xgs-settings-hardware.png)
 
 <details><summary>The same page in Arabic</summary>
 
-![XGS: Settings on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02-xgs-settings.png)
+![XGS: Settings on an XGS 3300, in Arabic: the Acceleration tab](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02-xgs-settings.png)
 
-![XGS: Settings on an XGS 3300, further down, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02b-xgs-settings-cuts.png)
+![XGS: Settings on the XGS 136, the Security tab with full help, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02b-xgs-settings-security.png)
 
-![XGS: Settings on an XGS 3300, the counting settings, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02c-xgs-settings-counts.png)
+![XGS: Settings on an XGS 3300, the Hardware tab, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/02c-xgs-settings-hardware.png)
 
 </details>
 
@@ -112,16 +193,30 @@ nothing ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/
 ![XGS: Ports on an XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/03-xgs-ports.png)
 
 Every front port by the name on the chassis, with its link, what OPNsense has it assigned as, its
-address, speed, media, MTU, the bridge it is a member of and its device name. The cards count the
+address, its MAC address (since 2026-10-24; the photograph is older), speed, media, MTU, the bridge
+it is a member of and its device name. The cards count the
 ports with a link and the ones assigned, name the expansion module in its bay, and say whether the
-switch chip is in its jumbo-frame mode.
+switch chip is in its jumbo-frame mode - on the XGS 136 since 2026-10-24, that its limit follows each
+port's MTU. Since 2026-10-23 the page is in three tabs: **Ports**, **Power
+over Ethernet** and **Counters**.
 
-On an appliance with Power over Ethernet - labels 11 and 12 of the XGS 136 - a table under the ports
-shows each PoE port as its controller reads it when the page opens, with **Switch off**, **Switch
+On an appliance with Power over Ethernet - labels 11 and 12 of the XGS 136 - its tab shows each PoE
+port as its controller reads it when the page opens, with **Switch off**, **Switch
 on** and **Power cycle**. A port switched off stays off after a reboot; switching needs the XGS:
-Settings privilege ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/poe-136-2026-10-20.md)).
+Settings privilege ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/poe-136-2026-10-20.md)). Elsewhere the tab says it is not
+available.
 
 ![XGS: Ports on the XGS 136, its Power over Ethernet section: port 11 on with no device, port 12 switched off, each with Switch off or on and Power cycle](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/03b-xgs-ports-poe.png)
+
+**Errors and drops on the ~~switch~~ ports**, on the **Counters** tab: for Port1 to Port8 and the two cages beside them, what
+the switch chip itself counted - frames received and sent, frames received with a bad checksum, too
+short or too long, frames dropped on arrival, errors sending - with what moved since the reading
+before; on an XGS 3300 also F1, F2 and the module's ports, from the coprocessor's own MACs. None of
+those frames reaches the host, so no other counter has them. Read every five minutes, and with **Read
+now** ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/port-errors-136-2026-10-20.md)). **Not on the
+XGS 136** since 2026-10-20: reading its switch made the coprocessor's network agent report linked
+ports down ([#639](https://github.com/AbdelmonemAwad/os-xgs-npu/issues/639)), so the section says it is
+not available there.
 
 <details><summary>The same page in Arabic</summary>
 
@@ -133,8 +228,9 @@ Settings privilege ([measured](https://github.com/AbdelmonemAwad/os-xgs-npu/blob
 
 ![XGS: Transceivers on an XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/04-xgs-transceivers.png)
 
-The module in each cage, read on the coprocessor every five minutes from the module's own memory:
-what it is, and where it reports them its temperature, supply voltage, laser bias and the light it
+The module in each cage, beside the cage's port MAC address (since 2026-10-24), read on the
+coprocessor every five minutes from the module's own memory: what it is, and where it reports them
+its temperature, supply voltage, laser bias and the light it
 sends and receives. A received light below -11.1 dBm, the weakest a 10GBASE-SR receiver is meant to
 accept, is red - A3 here receives none. The cards name the warmest module and the
 weakest light. The serial numbers are masked in this photograph.
@@ -156,7 +252,9 @@ where they always are, under **VPN: IPsec**; whether their associations go to th
 the engine on, an association each way. **Associations in the engine** lists them - direction, SPI,
 the tunnel's two ends, the port, the replay window and the handle - and **Counters** shows the
 engine's work: frames decrypted on arrival (`rx_done`), frames encrypted on the way out
-(`tx_encrypt`), and the connections made through the tunnel.
+(`tx_encrypt`), and the connections made through the tunnel. Since 2026-10-25 a **Counted** column
+gives each association's counts as the kernel keeps them - what its byte and packet lifetimes run
+on - and, in grey, the packets of them the coprocessor carried and the driver reported (#761, #774).
 
 ![XGS: IPsec, Associations in the engine: one association each way through the tunnel to the XGS 136](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/05b-xgs-ipsec-associations.png)
 
@@ -205,13 +303,30 @@ GitHub for the newest release, **What changed** lists the releases since the one
 updated by hand from `main` for the work of 2026-10-18, so the page says so: a commit, not a release,
 newer than the newest release - the next release will be offered to it.
 
+Step by step, each step photographed on the three appliances: [Updating an appliance](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/guide/updating.md).
+
 **Plugins** is the appliance plugins' own updates - Arabic, right-to-left, fan control, the front
 panel, link health and the network report, those installed: what each has installed, its latest
 release, and an **Update** for each, which runs the plugin's own updater. Nothing is installed on its
 own: until 2026-10-20 each plugin took its new releases by itself once a day; since then a release is
-installed from here, by hand.
+installed from here, by hand. Since 2026-10-23 an update shows its progress as the project's own does:
+a bar and its steps - queued, ask GitHub, download, unpack, install, updated - with a clock and the
+installer's last line, read from what the plugin's updater leaves while it works; **Update all** takes
+every release the last check offered, one plugin after the other, on one more bar; and the page follows
+an update through the web GUI restart its installer makes. Once it ends the row shows the release now
+installed, by name, and offers it no more - until then a plugin just updated stayed offered until the
+next check.
 
-![XGS: Updates on the XGS 136, its Plugins tab: five plugins, each on its latest release](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/07b-xgs-updates-plugins.png)
+**Where the checks ask.** GitHub's API answers sixty requests an hour from one address without a
+token, and checking costs three for the project and three for each plugin: on 2026-10-20 the three
+appliances of the lab, behind one address, used the hour up, and the page said "GitHub refused the
+request (403): the hourly allowance for this address is used up". Since then both tabs ask
+npuforge.org's copy of the API first, which asks GitHub once every two minutes for every appliance,
+and GitHub itself only when the site cannot answer. What is installed is still GitHub's word: an
+update confirms the release's commit with GitHub before it downloads anything, and a plugin's update
+asks GitHub directly. The site keeps nothing of these requests ([privacy](https://npuforge.org/privacy/)).
+
+![XGS: Updates' Plugins tab on the first XGS 3300 on 2026-10-25: eleven plugins, each installed at its newest release - the four older ones just updated with Update all, the five new ones at v1.0.0 - with what each last update did](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/07b-xgs-updates-plugins.png)
 
 <details><summary>The same page in Arabic</summary>
 
@@ -226,7 +341,8 @@ installed from here, by hand.
 When something goes wrong in the drivers, an update or one of the appliance plugins, the appliance
 writes a report, takes every address, serial and name out of it, and files it as an issue in the
 repository it belongs to, through the project's relay - so nobody needs a GitHub account.
-**Automatic**, **Manual** or **Off**; the table shows exactly what each report sent, and links to its
+**Automatic**, **Manual** or **Off** - manual by default since 2026-10-23, and **Count this
+appliance** off until it is turned on; the table shows exactly what each report sent, and links to its
 issue. See [docs/problem-reports.md](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/problem-reports.md).
 
 <details><summary>The same page in Arabic</summary>
@@ -249,6 +365,13 @@ and the plugins.
 
 </details>
 
+## XGS: Coprocessor Console
+
+Since 2026-10-25: what the coprocessor wrote on its own console, which `scripts/xgs/console_log.py`
+keeps from every boot (`/var/log/xgs/npu-console.log`, discovery 27), in OPNsense's own log viewer,
+newest first - its boot firmware's banners, its kernel's messages, its last words before a restart.
+
+![XGS: Coprocessor Console on the first XGS 3300: the coprocessor's lines kept from its boots, each boot's start marked by the logger](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/09e-xgs-coprocessor-console.png)
 
 ## XGS: About
 
@@ -259,7 +382,10 @@ The project in tabs: **Project** - what it is, its status and the release instal
 image, the issues and the plugins' repositories; **Contact** - contact@npuforge.org, XGS: Problem
 Reports for something wrong on the appliance, security@npuforge.org or a private GitHub report for a
 vulnerability; **Disclaimer** - no warranty, what the measurements say and do not, the trademarks and
-that no Sophos software is distributed; **Licences**.
+that no Sophos software is distributed; **Licences**; **Releases** - every release's changes as
+CHANGELOG.md has them, from the newest, each change linked to its pull request and the release
+installed here marked. The same facts as the README, the site's Legal and Contact pages, the security
+policy and the changelog, nothing more.
 
 <details><summary>Contact and Disclaimer</summary>
 
@@ -269,9 +395,11 @@ that no Sophos software is distributed; **Licences**.
 
 </details>
 
-## Reporting: Network Report
+## XGS: Network Report
 
-![Reporting: Network Report on an XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/10-network-report.png)
+![XGS: Network Report on the first XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/10-network-report.png)
+
+In the XGS section since 2026-10-25 when os-xgs-npu is installed; under Reporting: Network Report without it.
 
 [os-netreport](https://github.com/AbdelmonemAwad/os-netreport): a report of the network sent by mail
 on a schedule, in English or Arabic, through the mail settings OPNsense already has for Monit. The eye
@@ -279,13 +407,15 @@ button previews a schedule's report and the plane sends it now. No schedule is s
 
 <details><summary>The same page in Arabic</summary>
 
-![Reporting: Network Report on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/10-network-report.png)
+![Reporting: Network Report on an XGS 3300, in Arabic, on 2026-10-19 - before the page moved under XGS](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/10-network-report.png)
 
 </details>
 
-## System: Fan Control
+## XGS: Fan Control
 
-![System: Fan Control on an XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/11-fan-control.png)
+![XGS: Fan Control on the first XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/11-fan-control.png)
+
+In the XGS section since 2026-10-25 when os-xgs-npu is installed; under System: Fan Control without it.
 
 [os-fanctl](https://github.com/AbdelmonemAwad/os-fanctl): every temperature the board gives - the
 coprocessor's die, the processor cores, the inlet air - with its lowest, mean and highest over the
@@ -294,13 +424,15 @@ hardware, which the cards say: the board gives the host no register to set them.
 
 <details><summary>The same page in Arabic</summary>
 
-![System: Fan Control on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/11-fan-control.png)
+![System: Fan Control on an XGS 3300, in Arabic, on 2026-10-19 - before the page moved under XGS](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/11-fan-control.png)
 
 </details>
 
-## System: Front Panel
+## XGS: Front Panel
 
-![System: Front Panel on an XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/12-front-panel.png)
+![XGS: Front Panel on the first XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/12-front-panel.png)
+
+In the XGS section since 2026-10-25 when os-xgs-npu is installed; under System: Front Panel without it.
 
 [os-frontpanel](https://github.com/AbdelmonemAwad/os-frontpanel): the LCD on the front of an appliance
 that has one, through LCDproc - the panel, its serial port, the screens it rotates through and the
@@ -309,13 +441,15 @@ without a panel, like the XGS 136, the image builder's **No front panel** leaves
 
 <details><summary>The same page in Arabic</summary>
 
-![System: Front Panel on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/12-front-panel.png)
+![System: Front Panel on an XGS 3300, in Arabic, on 2026-10-19 - before the page moved under XGS](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/12-front-panel.png)
 
 </details>
 
-## Interfaces: Link Health
+## XGS: Link Health
 
-![Interfaces: Link Health on an XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/13-link-health.png)
+![XGS: Link Health on the first XGS 3300, in English](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/13-link-health.png)
+
+In the XGS section since 2026-10-25 when os-xgs-npu is installed; under Interfaces: Link Health without it.
 
 [os-linkhealth](https://github.com/AbdelmonemAwad/os-linkhealth): a verdict on every port from its
 error counters over a window, with the transceiver it holds - and "not enough traffic" until a port
@@ -324,9 +458,53 @@ other tabs.
 
 <details><summary>The same page in Arabic</summary>
 
-![Interfaces: Link Health on an XGS 3300, in Arabic](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/13-link-health.png)
+![Interfaces: Link Health on an XGS 3300, in Arabic, on 2026-10-19 - before the page moved under XGS](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/ar/13-link-health.png)
 
 </details>
+
+## XGS: Hardware Watchdog
+
+![XGS: Hardware Watchdog on the first XGS 3300: armed by os-xgs-npu with 128 s, the AMD FCH timer, the last restart a reboot, the chipset's reset record read by os-xgs-npu](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/14-hardware-watchdog.png)
+
+[os-watchdog](https://github.com/AbdelmonemAwad/os-watchdog), since 2026-10-25: arms the host's hardware
+watchdog so a host that stops is reset by its own hardware, and reads from the chipset why it last
+reset. On an XGS appliance os-xgs-npu arms the timer itself, so the plugin stands aside and only shows
+it, which the line under the cards says. Under System: Hardware Watchdog without os-xgs-npu.
+
+## XGS: Kernel Follower
+
+![XGS: Kernel Follower on the first XGS 3300: the kernel running and the one the next boot takes, no module registered, one tree of kernel sources; os-xgs-npu's own module listed as followed by os-xgs-npu](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/15-kernel-follower.png)
+
+[os-kernelfollow](https://github.com/AbdelmonemAwad/os-kernelfollow), since 2026-10-25: rebuilds the
+out-of-tree kernel modules registered with it for the kernel the next boot takes. os-xgs-npu's own
+modules are left to os-xgs-npu's follower and only shown. Under System: Kernel Follower without
+os-xgs-npu.
+
+## XGS: Block Lists
+
+![XGS: Block Lists on the first XGS 3300: no list chosen yet - the lists, the packets blocked, the DNS lists and the JA4 fingerprints at 0](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/16-block-lists.png)
+
+[os-blocklists](https://github.com/AbdelmonemAwad/os-blocklists), since 2026-10-25: address, DNS,
+country and JA4 block lists in one page. On a Sophos XGS a connection to an address that becomes
+listed is cut, and taken out of the coprocessor with its state. **DNS**, **JA4** and **Settings** are
+its other tabs. Under Firewall: Block Lists without os-xgs-npu.
+
+## XGS: Port Guard
+
+![XGS: Port Guard on the first XGS 3300: no device listed, 91 devices seen from the host's discovery](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/17-port-guard.png)
+
+[os-portguard](https://github.com/AbdelmonemAwad/os-portguard), since 2026-10-25: devices blocked at the
+firewall by their MAC address, and the devices it has seen to choose from (**Devices seen**, not
+photographed: it lists their hardware addresses). Under Firewall: Port Guard without os-xgs-npu.
+
+## XGS: Fallback Crypto
+
+![XGS: Fallback Crypto on the first XGS 3300: the Ryzen V1780B, aesni as the provider, two IPsec SAs in the kernel with AES-GCM, aesni only at the next boot, and the processor's features](https://raw.githubusercontent.com/AbdelmonemAwad/os-xgs-npu/main/docs/images/screens/en/18-fallback-crypto.png)
+
+[os-fallbackcrypto](https://github.com/AbdelmonemAwad/os-fallbackcrypto), since 2026-10-25: which of
+the kernel's crypto drivers encrypts IPsec on the host - AES-NI, OpenSSL's, or both. On a Sophos XGS
+the coprocessor encrypts the associations it has taken, whatever is chosen here, and the page says so.
+Under VPN: IPsec: Fallback Crypto without os-xgs-npu.
 
 ## The image builder
 
