@@ -10,6 +10,15 @@ to read, build and change the drivers take the files. Both end in the same place
 > appliance you can reach before you trust it with a network you depend on, and keep a serial cable
 > at hand: an XGS has no screen, so its serial console is the only way in until the network is up.
 
+> [!IMPORTANT]
+> **Vendor version 21 or 22 as the appliance's last vendor install is best**: the most stable with this
+> project. The coprocessor keeps the software its last vendor install put there, and installing
+> OPNsense leaves it as it is; the drivers know what vendor versions 21, 22 and 23 leave. **Vendor
+> versions 19 and 20's are not supported yet** - support for both is coming
+> ([#1303](https://github.com/AbdelmonemAwad/os-xgs-npu/issues/1303)) - so an appliance whose last vendor
+> install was one of them takes vendor version 21 or 22 once before the image
+> ([which vendor version it ran last](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/guide/step-by-step.md#which-vendor-version-it-ran-last)).
+
 ## The image, step by step
 
 ### 1. Build it
