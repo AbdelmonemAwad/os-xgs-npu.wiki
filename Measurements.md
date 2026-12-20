@@ -55,6 +55,19 @@ fibre and the XGS 136 behind a gigabit link - [bench-2026-10-17.md](https://gith
 </tr>
 </table>
 
+## An owner's XGS 87
+
+There is no XGS 87 in the lab. [killahop](https://github.com/killahop) ran these on killahop's own and
+posted the readings in the issues - console text, so no photograph here - and the project keeps them,
+under killahop's copyright and CC BY 4.0, in
+[xgs87-killahop](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/xgs87-killahop/README.md).
+
+| what | figure | page |
+|---|---|---|
+| the eMMC under FreeBSD | with FreeBSD's own driver the card did not come up; with fchemmc **50 MHz, 4 bits**, no error | [emmc](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/xgs87-killahop/emmc.md) |
+| the system on the eMMC | installed, started from it and taken through a kernel update on **2026-11-23**; its system disk since, by killahop's report of 2026-12-14 | [xgs87-killahop](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/xgs87-killahop/README.md#the-emmc-from-a-fault-to-the-system-disk) |
+| the eMMC's wear | **10 to 20 %** of its estimated life used, the same before OPNsense ran on it and on 2026-12-11 | [ext-csd](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/xgs87-killahop/ext-csd.md) |
+
 ## Every run
 
 - [docs/measurements/](https://github.com/AbdelmonemAwad/os-xgs-npu/tree/main/docs/measurements) - every page of measurements

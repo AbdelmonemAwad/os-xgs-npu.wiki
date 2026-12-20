@@ -58,6 +58,16 @@ Write the image to a USB stick, connect the serial console at the speed you chos
 appliance from the stick. It is OPNsense's own installer from here: log in as `installer` and install
 to the appliance's disk.
 
+**On an XGS 87 the disk is its eMMC.** FreeBSD 15.1's own driver does not bring that card up, so an image
+built from os-xgs-npu 0.2.0-alpha.1.1 or later carries fchemmc, the plugin's own driver for it, and the
+installer offers the card as `mmcsd0`. On 2026-11-23 killahop installed onto it - ZFS, stripe, `mmcsd0`
+alone - on killahop's own XGS 87, which started from it and took a kernel update with the system on it,
+and by killahop's report of 2026-12-14 has run from it since, through OPNsense updates up to 26.7.10p2
+([the readings](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/measurements/xgs87-killahop/README.md)).
+A card that FreeBSD's own driver touched last - after a boot of a system without fchemmc - answers
+nothing until its power is removed: if the installer offers no `mmcsd0`, power the appliance off, not a
+restart, and boot the stick again. There is no XGS 87 in the lab; this is that one appliance's record.
+
 ### 3. The first boot assigns the ports
 
 At the first boot from the disk, the console counts thirty seconds down and then assigns the front
