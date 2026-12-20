@@ -39,7 +39,7 @@ Choose, from the top:
 |---|---|
 | **OPNsense release** | the release the drivers are built against - 26.7 today |
 | **Image type** | **serial**: the appliance has no screen |
-| **Serial console speed** | the speed your terminal is set to. OPNsense's default is 115200; Sophos's firmware uses 38400 on the same port. Choose wrong and the appliance boots into a console you cannot read |
+| **Serial console speed** | the speed your terminal is set to. OPNsense's default is 115200; the vendor's firmware uses 38400 on the same port. Choose wrong and the appliance boots into a console you cannot read |
 | **Where the console goes** | **Serial port only** |
 | **Front panel** | leave the panel on for an XGS 3300; **No front panel** for an appliance without one, like the XGS 136 |
 | **Driver** | `latest`, the project's newest release, unless you know why not |
